@@ -14,6 +14,8 @@ TalkBack 17.0.0.889642762, Google’s en-US offline voice. In one app we compare
 
 [Actual state transitions](switch-states.log) cover both directions for all three controls. The words “On” and “Off” in the custom clip links label the state transition, not a claim that those words were spoken. The native and custom controls also changed visually with TalkBack disabled. This isolates the missed announcement on these configurations, but does not show which layer should send it. The reporter tested #59009 separately; do not attribute that test to this run.
 
+The same touch sequence on RN 0.90.0-nightly-20261128-32260ddbe gave the same activation result: all three controls changed on and off; only the native switch produced speech after activation. [Nightly gesture recordings](speech-nightly/) · [state transitions](switch-states-nightly.log). Refocus while on was tested separately on 0.88.1 only.
+
 ## Text baseline
 
 The [unmodified reporter fixture at 1efb98ca](https://github.com/YevheniiKotyrlo/text-baseline-leaves-out-padding/tree/1efb98ca266ae983c6bec6b8ba99cb8f6698d7ef) was built as an ARM64 Android release with Fabric enabled. Both text elements reported y=0; B’s glyph sits lower in the [screenshot](baseline-original.png). The [log](baseline-original.log) records different heights. The reporter’s verdict script exits 1, its documented “bug reproduced” result.
