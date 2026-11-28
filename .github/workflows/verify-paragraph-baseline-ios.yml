@@ -39,7 +39,8 @@ jobs:
       - name: Install dependencies and pinned Maestro
         run: |
           corepack yarn install --frozen-lockfile
-          bundle exec pod install --project-directory=packages/rn-tester
+          # RNTester regenerates the release lock when testing the current Hermes podspec.
+          (cd packages/rn-tester && rm Podfile.lock && bundle exec pod install)
           curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.6.1/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
           echo "3440825f514f537c6a96bcf5de995780c2a4a7f83a43208fdc95d4f1fecfad3b  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/tools"
