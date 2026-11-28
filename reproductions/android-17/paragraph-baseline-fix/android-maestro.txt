@@ -1,0 +1,27 @@
+Unmodified native source
+Running on oss_api37_arm64
+ > Flow text-baseline-insets
+Launch app "${APP_ID}"... COMPLETED
+Stop ${APP_ID}... COMPLETED
+Open rntester://example/Text/paddedTextBaseline... COMPLETED
+Run ./helpers/confirm-open-link.yml...
+  Run flow when Platform is IOS...
+  Run flow when Platform is IOS... SKIPPED
+Run ./helpers/confirm-open-link.yml... COMPLETED
+Assert that "Top edge difference: 24 dp" is visible... FAILED
+
+Assertion is false: "Top edge difference: 24 dp" is visible
+
+Assertion '"Top edge difference: 24 dp" is visible' failed.
+
+Patched native source
+Running on oss_api37_arm64
+ > Flow text-baseline-insets
+Launch app "${APP_ID}"... COMPLETED
+Stop ${APP_ID}... COMPLETED
+Open rntester://example/Text/paddedTextBaseline... COMPLETED
+Run ./helpers/confirm-open-link.yml...
+  Run flow when Platform is IOS...
+  Run flow when Platform is IOS... SKIPPED
+Run ./helpers/confirm-open-link.yml... COMPLETED
+Assert that "Top edge difference: 24 dp" is visible... COMPLETED
