@@ -1,0 +1,48 @@
+11-29 00:51:43.033  4209  4209 I RN60316Probe: related-BEGIN
+11-29 00:51:43.179  4211  4211 I RN60316Probe: native-focus
+11-29 00:51:44.614  1571  1571 I RN60316Event: TYPE_VIEW_ACCESSIBILITY_FOCUSED class=android.widget.Switch changeTypes=0 checked=false
+11-29 00:51:49.386  4224  4224 I RN60316Probe: native-on
+11-29 00:51:50.507  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.widget.Switch changeTypes=8192 checked=true
+11-29 00:51:50.509  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.widget.Switch changeTypes=0 checked=true
+11-29 00:51:50.530  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'native', true
+11-29 00:51:50.779  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.widget.Switch changeTypes=64 checked=true
+11-29 00:51:55.212  4242  4242 I RN60316Probe: native-off
+11-29 00:51:56.333  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.widget.Switch changeTypes=8192 checked=false
+11-29 00:51:56.333  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.widget.Switch changeTypes=0 checked=false
+11-29 00:51:56.337  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'native', false
+11-29 00:51:56.554  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.widget.Switch changeTypes=64 checked=false
+11-29 00:52:00.909  4251  4251 I RN60316Probe: custom-focus
+11-29 00:52:01.996  1571  1571 I RN60316Event: TYPE_VIEW_ACCESSIBILITY_FOCUSED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:06.685  4259  4259 I RN60316Probe: custom-on
+11-29 00:52:07.975  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'custom', true
+11-29 00:52:07.983  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:12.553  4264  4264 I RN60316Probe: custom-off
+11-29 00:52:13.753  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'custom', false
+11-29 00:52:13.767  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:18.255  4270  4270 I RN60316Probe: reporter-focus
+11-29 00:52:19.413  1571  1571 I RN60316Event: TYPE_VIEW_ACCESSIBILITY_FOCUSED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:23.906  4280  4280 I RN60316Probe: reporter-on
+11-29 00:52:24.983  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'reporter', true
+11-29 00:52:24.998  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:25.014  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.118  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.264  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.348  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.602  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.721  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.824  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:25.925  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:29.545  4285  4285 I RN60316Probe: reporter-off
+11-29 00:52:30.587  4134  4169 I ReactNativeJS: 'OSS_SWITCH', 'reporter', false
+11-29 00:52:30.596  1571  1571 I RN60316Event: TYPE_VIEW_CLICKED class=android.view.ViewGroup changeTypes=0 checked=false
+11-29 00:52:30.631  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:30.734  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:30.835  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:30.934  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.038  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.140  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.240  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.346  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.480  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:31.584  1571  1571 I RN60316Event: TYPE_WINDOW_CONTENT_CHANGED class=android.view.ViewGroup changeTypes=1 checked=false
+11-29 00:52:35.197  4291  4291 I RN60316Probe: related-END
