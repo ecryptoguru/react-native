@@ -14,6 +14,7 @@ function BaselineRow({name, a = {}, b = {}, width}) {
 }
 function Controls() {
   const [checked, setChecked] = useState(false);
+  React.useEffect(() => { console.log('OSS_SWITCH', 'reporter', checked); }, [checked]);
   return <ScrollView contentContainerStyle={{paddingTop:64, paddingHorizontal:18}}>
     <TalkBackComparison />
     <PermissionItem title="Reporter switch" value={checked} onChange={setChecked} />

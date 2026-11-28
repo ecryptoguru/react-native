@@ -4,6 +4,8 @@ import {Pressable, Switch, Text, View} from 'react-native';
 export default function TalkBackComparison() {
   const [nativeChecked, setNativeChecked] = useState(false);
   const [customChecked, setCustomChecked] = useState(false);
+  React.useEffect(() => { console.log('OSS_SWITCH', 'native', nativeChecked); }, [nativeChecked]);
+  React.useEffect(() => { console.log('OSS_SWITCH', 'custom', customChecked); }, [customChecked]);
   const toggle = () => setCustomChecked(checked => !checked);
 
   return (

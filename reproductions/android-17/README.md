@@ -27,9 +27,11 @@ The [unmodified reporter fixture at 1efb98ca](https://github.com/YevheniiKotyrlo
 
 [Control logs](baseline-controls.log) · [Control screenshot](baseline-controls.png). The wrapped row is a comparison case, not a claim of pixel-perfect baseline equality. The layout result uses the default release configuration of the fixture; alternate prepared-text configurations were not independently forced.
 
+The [unchanged nightly reporter fixture at fd8eed33](https://github.com/YevheniiKotyrlo/text-baseline-leaves-out-padding/tree/fd8eed33273fac79f0167fee1175e98390af7e31) reproduced the same A=0, B=0 on RN 0.90.0-nightly-20261128-32260ddbe. [Nightly screenshot](baseline-nightly.png) · [original input log](baseline-nightly.log) · [nightly controls](baseline-nightly-controls.log). The [single commit from this nightly to the reviewed main](https://github.com/react/react-native/compare/32260ddbe...94aee19ac970738bb3740af49295f42cea8c19e2) changed only BackgroundImageDrawable and its test. The installed binary was the nightly, not a source build of main.
+
 ## Repeating the checks
 
-Use the reporter’s lockfiles and the pinned revisions above. For the original text case, run its reproduce-android.sh on an ARM64 device. For the comparisons, [controls.js](controls.js) is the test entry: put it and [TalkBackComparison.jsx](TalkBackComparison.jsx) in a subdirectory of the reporter’s ReproducerApp; copy the toggle reporter’s src/components into that subdirectory as reporter-components. Build with ENTRY_FILE relative to ReproducerApp. For state logging, observe each switch’s boolean after React commits a change; do not infer it from accessibility speech. Wait for the screen reader to initialize before focusing the controls.
+Use the reporter’s lockfiles and the pinned revisions above. For the original text case, run its reproduce-android.sh on an ARM64 device. For the comparisons, [controls.js](controls.js) is the test entry: put it and [TalkBackComparison.jsx](TalkBackComparison.jsx) in a subdirectory of the reporter’s ReproducerApp; copy the toggle reporter’s src/components into that subdirectory as reporter-components. Build with ENTRY_FILE relative to ReproducerApp. The fixture logs each boolean after React commits a change; compare those logs with the separate audio recordings. Wait for the screen reader to initialize before focusing the controls.
 
 ## Enabled accessibility service IDs — PR #57864
 
