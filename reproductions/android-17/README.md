@@ -30,3 +30,7 @@ The [unmodified reporter fixture at 1efb98ca](https://github.com/YevheniiKotyrlo
 ## Repeating the checks
 
 Use the reporter’s lockfiles and the pinned revisions above. For the original text case, run its reproduce-android.sh on an ARM64 device. For the comparisons, [controls.js](controls.js) is the test entry: put it and [TalkBackComparison.jsx](TalkBackComparison.jsx) in a subdirectory of the reporter’s ReproducerApp; copy the toggle reporter’s src/components into that subdirectory as reporter-components. Build with ENTRY_FILE relative to ReproducerApp. For state logging, observe each switch’s boolean after React commits a change; do not infer it from accessibility speech. Wait for the screen reader to initialize before focusing the controls.
+
+## Enabled accessibility service IDs — PR #57864
+
+Built RNTester as an ARM64 release directly from [PR head b33ed0ec](https://github.com/react/react-native/pull/57864/commits/b33ed0ec752bac7c4907fabd2d9a25d99dfb4cd8), using the checkout’s pinned stable Hermes compiler, with [a temporary RNTester entry](services-test.js) as the only JS fixture. In a fresh process with TalkBack enabled, the no-argument and FEEDBACK_SPOKEN (1) calls each returned com.google.android.marvin.talkback/.TalkBackService. After disabling TalkBack and relaunching, each returned an empty list. [Enabled log](services-enabled.log) · [Disabled log](services-disabled.log). No second service was enabled, so this check does not demonstrate how two different feedback masks partition multiple services.

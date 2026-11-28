@@ -1,0 +1,14 @@
+11-29 00:15:25.860  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'native', false
+11-29 00:15:25.860  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'custom', false
+11-29 00:15:25.878  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'reporter', false
+11-29 00:15:26.382  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'native', false
+11-29 00:15:26.382  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'custom', false
+11-29 00:15:26.383  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'reporter', false
+11-29 00:15:46.530  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'native', true
+11-29 00:15:52.405  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'native', false
+11-29 00:16:04.218  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'custom', true
+11-29 00:16:10.099  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'custom', false
+11-29 00:16:21.849  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'reporter', true
+11-29 00:16:27.782  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'reporter', false
+11-29 00:17:31.006  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'custom', true
+11-29 00:17:43.192  7405  7438 I ReactNativeJS: 'OSS_SWITCH', 'reporter', true
