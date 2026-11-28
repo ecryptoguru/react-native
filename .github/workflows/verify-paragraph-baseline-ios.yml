@@ -1,0 +1,74 @@
+name: Verify paragraph baseline on iOS
+on:
+  push:
+    branches: [verify/rn60338-ios]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.repository == 'ecryptoguru/react-native'
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      RCT_USE_PREBUILT_RNCORE: "0"
+      RCT_USE_RN_DEP: "1"
+      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+      MAESTRO_CLI_NO_ANALYTICS: "true"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22.14.0"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler: "2.4.12"
+          bundler-cache: true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Start one iPhone simulator
+        run: |
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for runtime,ds in reversed(list(json.load(sys.stdin)["devices"].items())) if ".iOS-" in runtime for d in ds if d["name"].startswith("iPhone")))')
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+      - name: Install dependencies and pinned Maestro
+        run: |
+          corepack yarn install --frozen-lockfile
+          bundle exec pod install --project-directory=packages/rn-tester
+          curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.6.1/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          echo "3440825f514f537c6a96bcf5de995780c2a4a7f83a43208fdc95d4f1fecfad3b  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/maestro/bin" >> "$GITHUB_PATH"
+      - name: Build and measure original and corrected source
+        run: |
+          set -eo pipefail
+          file=packages/react-native/ReactCommon/react/renderer/components/text/ParagraphShadowNode.cpp
+          cp "$file" "$RUNNER_TEMP/patched.cpp"
+          curl -fsSL "https://raw.githubusercontent.com/facebook/react-native/94aee19ac970738bb3740af49295f42cea8c19e2/$file" -o "$file"
+          test "$(git hash-object "$file")" = "910d73f39460313e591fd69a836018fc8936cfe4"
+          mkdir -p "$RUNNER_TEMP/evidence"
+          for variant in original corrected; do
+            if [ "$variant" = corrected ]; then cp "$RUNNER_TEMP/patched.cpp" "$file"; fi
+            xcodebuild -quiet -workspace packages/rn-tester/RNTesterPods.xcworkspace -scheme RNTester -configuration Release -sdk iphonesimulator -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/RNBuild" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/evidence/$variant-build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/evidence/$variant-build.log"; exit 1; }
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl install "$UDID" "$RUNNER_TEMP/RNBuild/Build/Products/Release-iphonesimulator/RNTester.app"
+            flow=packages/rn-tester/.maestro/text-baseline-insets.yml
+            if [ "$variant" = original ]; then
+              sed 's/Top edge difference: 24 dp/Top edge difference: 0 dp/' "$flow" > packages/rn-tester/.maestro/baseline-observed.yml
+              flow=packages/rn-tester/.maestro/baseline-observed.yml
+            fi
+            maestro --device "$UDID" test -e APP_ID=com.meta.RNTester.localDevelopment "$flow"
+            xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/evidence/$variant.png"
+          done
+      - name: Save screenshots and build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-baseline-check
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: ignore
