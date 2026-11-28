@@ -1,0 +1,6 @@
+Xcode 26.6
+Build version 17F113
+Running on iPhone 17 Pro - iOS 26.2 - 3C77BD39-D906-4EE7-A765-141CEFD8EFDF
+Assert that "Top edge difference: 0 dp" is visible... COMPLETED
+Running on iPhone 17 Pro - iOS 26.2 - 3C77BD39-D906-4EE7-A765-141CEFD8EFDF
+Assert that "Top edge difference: 24 dp" is visible... COMPLETED
